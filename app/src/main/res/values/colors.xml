@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ruler_yellow">#FFF1C94B</color>
+    <color name="ruler_cream">#FFFFF3C9</color>
+    <color name="ruler_ink">#FF1A1810</color>
+    <color name="ruler_cobalt">#FF1B45C9</color>
+    <color name="ruler_slate">#FF15171C</color>
+    <color name="ruler_slate_surface">#FF1F2329</color>
+    <color name="ruler_brass">#FFEFD060</color>
+    <color name="ruler_sky">#FF7DB2FF</color>
+</resources>

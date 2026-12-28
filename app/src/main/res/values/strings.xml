@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مەتری A24</string>
+    <string name="ruler_canvas_desc">ڕوولەری شاشە</string>
+    <string name="readout_caption">دووری نێوان دوو هێڵەکە</string>
+    <string name="unit_cm">سم</string>
+    <string name="unit_mm">مم</string>
+    <string name="unit_in">ئینچ</string>
+    <string name="unit_group_desc">یەکەی پێوان</string>
+    <string name="label_cm_short">cm</string>
+    <string name="label_mm_short">mm</string>
+    <string name="label_in_short">in</string>
+    <string name="orient_vertical_desc">گۆڕینی ئاراستە: ستوونی</string>
+    <string name="orient_horizontal_desc">گۆڕینی ئاراستە: ئاسۆیی</string>
+    <string name="calibration_button">ڕێکخستن</string>
+    <string name="calibration_title">ڕێکخستنی ئەندازە</string>
+    <string name="calibration_instructions">کارتێکی بانکی (53.98 mm پان) بە ستوونی لەسەر شاشە دابنێ. سلایدەرەکە بجوڵێنە هەتا هێڵە شینەکان دەکەونە سەر لێوارەکانی کارتەکە.</string>
+    <string name="calibration_decrease_desc">کەمکردنەوە</string>
+    <string name="calibration_increase_desc">زیادکردن</string>
+    <string name="calibration_slider_desc">پێوەری ئەندازە</string>
+    <string name="calibration_scale_label">پێوەر:</string>
+    <string name="calibration_device_a24">بنەڕەت: Galaxy A24 (6.5 ئینچ، 396 ppi)</string>
+    <string name="calibration_device_other">بنەڕەت: ڕێکخستنی شاشەکەت بە کارت پێویستە.</string>
+    <string name="calibration_reset">گەڕاندنەوە</string>
+    <string name="calibration_done">تەواو</string>
+    <string name="theme_label">ڕووکار</string>
+    <string name="theme_system">سیستەم</string>
+    <string name="theme_light">ڕووناک</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="fullscreen_enter_desc">تەواو شاشە</string>
+    <string name="fullscreen_exit_desc">دەرچوون لە تەواو شاشە</string>
+    <string name="snap_label">پێوەلکان</string>
+    <string name="toolbar_desc">ئامرازەکان</string>
+</resources>

@@ -1,0 +1,574 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مەتری A24</title>
+<meta name="claude:search" content="Digital ruler tuned for the Samsung Galaxy A24 screen (6.5 inch, 1080x2340, 396 ppi). Drag two blue lines to measure length in cm, mm or inches, switch between portrait and landscape, and fine-tune the scale against a bank card. Kurdish Sorani interface. Also called a screen ruler, measuring tape or meter app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a full-height ruler stage with tick edges (cm on one side, inches on the other), two draggable measuring lines, and a bottom toolbar. Yellow school-ruler palette in light, dark slate with yellow ticks in dark. */
+:root {
+  --bg: #F1C94B;
+  --ink: #1A1810;
+  --ink-soft: #5A4D16;
+  --mark: #1B45C9;
+  --mark-ink: #FFFFFF;
+  --mark-soft: rgba(27, 69, 201, 0.13);
+  --surface: #FFF3C9;
+  --surface-ink: #1A1810;
+  --chip: #EBD58B;
+  --chip-ink: #1A1810;
+  --seg-on: #1A1810;
+  --seg-on-ink: #F1C94B;
+  --border: #C9A22E;
+  --font-ui: "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans Arabic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171C;
+    --ink: #EFD060;
+    --ink-soft: #B7A25A;
+    --mark: #7DB2FF;
+    --mark-ink: #0E1116;
+    --mark-soft: rgba(125, 178, 255, 0.16);
+    --surface: #1F2329;
+    --surface-ink: #F3EFE0;
+    --chip: #2B313A;
+    --chip-ink: #F3EFE0;
+    --seg-on: #EFD060;
+    --seg-on-ink: #15171C;
+    --border: #39414D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171C;
+  --ink: #EFD060;
+  --ink-soft: #B7A25A;
+  --mark: #7DB2FF;
+  --mark-ink: #0E1116;
+  --mark-soft: rgba(125, 178, 255, 0.16);
+  --surface: #1F2329;
+  --surface-ink: #F3EFE0;
+  --chip: #2B313A;
+  --chip-ink: #F3EFE0;
+  --seg-on: #EFD060;
+  --seg-on-ink: #15171C;
+  --border: #39414D;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+#app { height: 100%; display: flex; flex-direction: column; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+
+.readout {
+  position: absolute;
+  top: 64px;
+  left: 0; right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 140px);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  text-align: center;
+  pointer-events: none;
+}
+.readout .cap { display: block; font-size: 12px; color: var(--ink-soft); }
+.readout .sub { display: block; font: 600 14px/1.5 var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 10px; padding-bottom: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--surface-ink);
+}
+.seg { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--chip); }
+.seg button {
+  min-height: 38px; min-width: 46px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--chip-ink);
+  font: 600 14px var(--font-ui); cursor: pointer;
+}
+.seg button[aria-checked="true"] { background: var(--seg-on); color: var(--seg-on-ink); }
+.btn {
+  min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px;
+  background: var(--chip); color: var(--chip-ink);
+  font: 600 14px var(--font-ui);
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.icon { width: 44px; padding: 0; justify-content: center; }
+.toast {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  margin: 0 auto; width: max-content; max-width: calc(100% - 32px);
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--seg-on); color: var(--seg-on-ink);
+  font-size: 14px; line-height: 1.6; text-align: center;
+  pointer-events: none;
+}
+.btn[aria-expanded="true"] { background: var(--seg-on); color: var(--seg-on-ink); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  padding-top: 14px; padding-bottom: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface); color: var(--surface-ink);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);
+}
+.sheet h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.sheet p { margin: 0; font-size: 14px; line-height: 1.7; }
+.sheet .row { display: flex; align-items: center; gap: 10px; }
+.sheet .row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--mark); }
+.sheet .step {
+  width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px;
+  background: var(--chip); color: var(--chip-ink); font: 700 20px var(--font-num); cursor: pointer;
+}
+.sheet .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ink-soft); }
+.sheet .meta span { min-width: 0; }
+.sheet .meta .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--surface-ink); }
+.sheet .actions { justify-content: flex-end; }
+.btn.primary { background: var(--seg-on); color: var(--seg-on-ink); }
+</style>
+
+<div id="app" dir="rtl" lang="ckb">
+  <div id="stage">
+    <canvas id="c" aria-label="ڕوولەر"></canvas>
+    <div class="readout" id="readout">
+      <span class="cap">دووری نێوان دوو هێڵەکە</span>
+      <span class="sub" id="sub"></span>
+    </div>
+    <section class="sheet" id="sheet" hidden aria-label="ڕێکخستنی ئەندازە">
+      <h2>ڕێکخستنی ئەندازە</h2>
+      <p>کارتێکی بانکی (<bdi dir="ltr">53.98 mm</bdi> پان) بە ستوونی لەسەر شاشە دابنێ. سلایدەرەکە بجوڵێنە هەتا هێڵە شینەکان دەکەونە سەر لێوارەکانی کارتەکە.</p>
+      <div class="row">
+        <button class="step" id="minus" aria-label="کەمکردنەوە">−</button>
+        <input type="range" id="scale" min="0.85" max="1.15" step="0.001" value="1" aria-label="پێوەری ئەندازە">
+        <button class="step" id="plus" aria-label="زیادکردن">+</button>
+      </div>
+      <div class="meta">
+        <span>پێوەر: <bdi dir="ltr" class="num" id="scaleVal">100.0%</bdi></span>
+        <span id="devNote"></span>
+      </div>
+      <div class="row actions">
+        <button class="btn" id="resetCal">گەڕاندنەوە</button>
+        <button class="btn primary" id="done">تەواو</button>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+  <div class="bar" role="toolbar" aria-label="ئامرازەکان">
+    <div class="seg" role="radiogroup" aria-label="یەکەی پێوان">
+      <button type="button" role="radio" data-unit="cm" aria-checked="true">سم</button>
+      <button type="button" role="radio" data-unit="mm" aria-checked="false">مم</button>
+      <button type="button" role="radio" data-unit="in" aria-checked="false">ئینچ</button>
+    </div>
+    <button type="button" class="btn icon" id="orient" aria-label="گۆڕینی ئاراستە: ستوونی" title="گۆڕینی ئاراستە">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="orientIcon" d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
+    </button>
+    <button type="button" class="btn" id="calBtn" aria-expanded="false" aria-controls="sheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
+      <span>ڕێکخستن</span>
+    </button>
+    <button type="button" class="btn icon" id="fsBtn" aria-pressed="false" aria-label="تەواو شاشە" title="تەواو شاشە">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIcon" d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var cvs = document.getElementById('c');
+  var ctx = cvs.getContext('2d');
+  var stage = document.getElementById('stage');
+  var subEl = document.getElementById('sub');
+  var sheet = document.getElementById('sheet');
+  var calBtn = document.getElementById('calBtn');
+  var orientBtn = document.getElementById('orient');
+  var orientIcon = document.getElementById('orientIcon');
+  var scaleInput = document.getElementById('scale');
+  var scaleVal = document.getElementById('scaleVal');
+  var devNote = document.getElementById('devNote');
+  var NUM = '"Space Grotesk","Noto Sans Arabic",system-ui,sans-serif';
+  var MM_IN = 25.4;
+  var LAB = { cm: 'cm', mm: 'mm', 'in': 'in' };
+
+  var state = { unit: 'cm', axis: 'y', factor: 1, a: 15, b: 50, last: 'b' };
+  var calOpen = false;
+  var drag = null;
+  var raf = 0;
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('meter-a24') || '{}');
+    if (['cm', 'mm', 'in'].indexOf(saved.unit) > -1) state.unit = saved.unit;
+    if (saved.axis === 'x' || saved.axis === 'y') state.axis = saved.axis;
+    if (typeof saved.factor === 'number' && saved.factor >= 0.85 && saved.factor <= 1.15) state.factor = saved.factor;
+  } catch (e) {}
+  function save() {
+    try { localStorage.setItem('meter-a24', JSON.stringify({ unit: state.unit, axis: state.axis, factor: state.factor })); } catch (e) {}
+  }
+
+  /* CSS pixels per millimetre. The Galaxy A24 panel is 1080 px wide at 396 ppi,
+     so physical pixels per mm is fixed; dividing by devicePixelRatio gives CSS px. */
+  function base() {
+    var d = window.devicePixelRatio || 1;
+    var phys = Math.round(Math.min(screen.width, screen.height) * d);
+    var ok = phys >= 1070 && phys <= 1090;
+    return { px: ok ? (396 / MM_IN) / d : 96 / MM_IN, ok: ok };
+  }
+  function pxPerMm() { return base().px * state.factor; }
+  function lengthMm() {
+    var L = state.axis === 'y' ? stage.clientHeight : stage.clientWidth;
+    return L / pxPerMm();
+  }
+  function clampHandles() {
+    var m = lengthMm();
+    state.a = Math.min(Math.max(state.a, 0), m);
+    state.b = Math.min(Math.max(state.b, 0), m);
+  }
+
+  function values(mm) {
+    return { cm: (mm / 10).toFixed(1), mm: String(Math.round(mm)), 'in': (mm / MM_IN).toFixed(2) };
+  }
+  function fraction(mm) {
+    var t = Math.round(mm / MM_IN * 16);
+    var whole = Math.floor(t / 16), r = t % 16, d = 16;
+    while (r > 0 && r % 2 === 0) { r /= 2; d /= 2; }
+    if (r === 0) return String(whole);
+    return (whole ? whole + ' ' : '') + r + '/' + d;
+  }
+  function updateReadout() {
+    var mm = Math.abs(state.a - state.b);
+    var v = values(mm);
+    var parts = [];
+    if (state.unit === 'in') parts.push('<bdi dir="ltr">≈ ' + fraction(mm) + ' in</bdi>');
+    ['cm', 'mm', 'in'].forEach(function (u) {
+      if (u !== state.unit) parts.push('<bdi dir="ltr">' + v[u] + ' ' + LAB[u] + '</bdi>');
+    });
+    subEl.innerHTML = parts.join(' · ');
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    var cs = getComputedStyle(root);
+    var col = function (n) { return cs.getPropertyValue(n).trim(); };
+    var dpr = window.devicePixelRatio || 1;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cvs.width !== pw || cvs.height !== ph) { cvs.width = pw; cvs.height = ph; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var vert = state.axis === 'y';
+    var L = vert ? h : w, C = vert ? w : h;
+    var k = pxPerMm();
+    var maxMm = L / k;
+    clampHandles();
+
+    var ink = col('--ink'), soft = col('--ink-soft'), mark = col('--mark'), markInk = col('--mark-ink');
+    function P(s, q) { return vert ? [q, s] : [s, q]; }
+    function seg(s, q1, q2) {
+      var p1 = P(s, q1), p2 = P(s, q2);
+      ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+    }
+
+    ctx.fillStyle = col('--bg');
+    ctx.fillRect(0, 0, w, h);
+
+    var sA = state.a * k, sB = state.b * k;
+    var s1 = Math.min(sA, sB), s2 = Math.max(sA, sB);
+
+    if (!calOpen) {
+      ctx.fillStyle = col('--mark-soft');
+      if (vert) ctx.fillRect(0, s1, C, s2 - s1); else ctx.fillRect(s1, 0, s2 - s1, C);
+    }
+
+    /* centimetre edge: ticks every millimetre */
+    var i;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1; ctx.beginPath();
+    for (i = 0; i <= maxMm; i++) { if (i % 5 !== 0) seg(i * k, 0, 11); }
+    ctx.stroke();
+    ctx.lineWidth = 1.25; ctx.beginPath();
+    for (i = 5; i <= maxMm; i += 10) { seg(i * k, 0, 18); }
+    ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath();
+    for (i = 0; i <= maxMm; i += 10) { seg(i * k, 0, 28); }
+    ctx.stroke();
+
+    /* inch edge: ticks every 1/16 inch */
+    var step = k * MM_IN / 16;
+    var n = Math.floor(L / step);
+    var len;
+    ctx.lineWidth = 1; ctx.beginPath();
+    for (i = 0; i <= n; i++) { if (i % 2 === 1) seg(i * step, C, C - 8); }
+    ctx.stroke();
+    ctx.lineWidth = 1.25; ctx.beginPath();
+    for (i = 0; i <= n; i++) {
+      if (i % 2 === 0 && i % 4 !== 0) len = 12; else if (i % 4 === 0 && i % 8 !== 0) len = 16; else if (i % 8 === 0 && i % 16 !== 0) len = 21; else continue;
+      seg(i * step, C, C - len);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath();
+    for (i = 0; i <= n; i += 16) { seg(i * step, C, C - 28); }
+    ctx.stroke();
+
+    /* numbers */
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px ' + NUM;
+    for (i = 1; i * 10 <= maxMm; i++) {
+      var sc = i * 10 * k;
+      if (vert) { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(String(i), 36, sc); }
+      else { ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(i), sc, 32); }
+    }
+    var inchPx = k * MM_IN;
+    for (i = 1; i * inchPx <= L; i++) {
+      var si = i * inchPx;
+      if (vert) { ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(String(i), C - 36, si); }
+      else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(String(i), si, C - 32); }
+    }
+    ctx.font = '600 11px ' + NUM;
+    ctx.fillStyle = soft;
+    if (vert) {
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left'; ctx.fillText('cm', 36, 14);
+      ctx.textAlign = 'right'; ctx.fillText('in', C - 36, 14);
+    } else {
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top'; ctx.fillText('cm', 8, 32);
+      ctx.textBaseline = 'bottom'; ctx.fillText('in', 8, C - 32);
+    }
+
+    if (calOpen) {
+      var half = 53.98 / 2 * k, cx = w / 2;
+      ctx.strokeStyle = mark; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(cx - half, 0); ctx.lineTo(cx - half, h);
+      ctx.moveTo(cx + half, 0); ctx.lineTo(cx + half, h);
+      ctx.stroke();
+      ctx.font = '700 13px ' + NUM;
+      var lbl = '53.98 mm';
+      var lw = ctx.measureText(lbl).width + 20;
+      ctx.fillStyle = mark; rr(cx - lw / 2, 62, lw, 26, 13); ctx.fill();
+      ctx.fillStyle = markInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, cx, 76);
+      return;
+    }
+
+    /* measuring lines */
+    ctx.strokeStyle = mark; ctx.lineWidth = 2; ctx.beginPath();
+    seg(sA, 0, C); seg(sB, 0, C);
+    ctx.stroke();
+
+    if (s2 - s1 > 28) {
+      var m = C / 2, e = 3, a = 6, p;
+      ctx.lineWidth = 1.5; ctx.beginPath();
+      p = P(s1 + e, m); ctx.moveTo(p[0], p[1]);
+      p = P(s2 - e, m); ctx.lineTo(p[0], p[1]);
+      p = P(s1 + e + a, m - 5); ctx.moveTo(p[0], p[1]);
+      p = P(s1 + e, m); ctx.lineTo(p[0], p[1]);
+      p = P(s1 + e + a, m + 5); ctx.lineTo(p[0], p[1]);
+      p = P(s2 - e - a, m - 5); ctx.moveTo(p[0], p[1]);
+      p = P(s2 - e, m); ctx.lineTo(p[0], p[1]);
+      p = P(s2 - e - a, m + 5); ctx.lineTo(p[0], p[1]);
+      ctx.stroke();
+    }
+
+    function knob(s, q) {
+      var c = P(s, q);
+      var kw = vert ? 64 : 26, kh = vert ? 26 : 64;
+      ctx.fillStyle = mark; rr(c[0] - kw / 2, c[1] - kh / 2, kw, kh, 13); ctx.fill();
+      ctx.strokeStyle = markInk; ctx.lineWidth = 2; ctx.beginPath();
+      for (var g = -6; g <= 6; g += 6) {
+        if (vert) { ctx.moveTo(c[0] + g, c[1] - 5); ctx.lineTo(c[0] + g, c[1] + 5); }
+        else { ctx.moveTo(c[0] - 5, c[1] + g); ctx.lineTo(c[0] + 5, c[1] + g); }
+      }
+      ctx.stroke();
+    }
+    knob(sA, C * 0.3);
+    knob(sB, C * 0.7);
+
+    var v = values(Math.abs(state.a - state.b));
+    var txt = v[state.unit] + ' ' + LAB[state.unit];
+    ctx.font = '700 20px ' + NUM;
+    var tw = ctx.measureText(txt).width + 28;
+    var mc = P((s1 + s2) / 2, C / 2);
+    ctx.fillStyle = mark; rr(mc[0] - tw / 2, mc[1] - 17, tw, 34, 17); ctx.fill();
+    ctx.fillStyle = markInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, mc[0], mc[1] + 1);
+  }
+
+  function render() { draw(); updateReadout(); }
+  function schedule() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; render(); });
+  }
+
+  /* dragging */
+  function along(e) {
+    var r = cvs.getBoundingClientRect();
+    return state.axis === 'y' ? e.clientY - r.top : e.clientX - r.left;
+  }
+  cvs.addEventListener('pointerdown', function (e) {
+    if (calOpen) return;
+    var s = along(e), k = pxPerMm();
+    var da = Math.abs(s - state.a * k), db = Math.abs(s - state.b * k);
+    var which = da < db ? 'a' : (db < da ? 'b' : state.last);
+    var near = Math.min(da, db) <= 36;
+    drag = { which: which, off: near ? s - state[which] * k : 0 };
+    state[which] = Math.max(0, Math.min(lengthMm(), (s - drag.off) / k));
+    state.last = which;
+    try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+    schedule();
+  });
+  cvs.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var k = pxPerMm();
+    state[drag.which] = Math.max(0, Math.min(lengthMm(), (along(e) - drag.off) / k));
+    state.last = drag.which;
+    schedule();
+  });
+  function endDrag() { drag = null; }
+  cvs.addEventListener('pointerup', endDrag);
+  cvs.addEventListener('pointercancel', endDrag);
+
+  /* unit switch */
+  var radios = document.querySelectorAll('.seg button');
+  function syncUnits() {
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].setAttribute('aria-checked', radios[i].getAttribute('data-unit') === state.unit ? 'true' : 'false');
+    }
+  }
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener('click', function () {
+      state.unit = this.getAttribute('data-unit');
+      syncUnits(); save(); schedule();
+    });
+  }
+  syncUnits();
+
+  /* orientation */
+  function syncOrient() {
+    var vertical = state.axis === 'y';
+    orientIcon.setAttribute('d', vertical ? 'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4' : 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4');
+    orientBtn.setAttribute('aria-label', 'گۆڕینی ئاراستە: ' + (vertical ? 'ستوونی' : 'ئاسۆیی'));
+  }
+  orientBtn.addEventListener('click', function () {
+    state.axis = state.axis === 'y' ? 'x' : 'y';
+    syncOrient(); clampHandles(); save(); schedule();
+  });
+  syncOrient();
+
+  /* calibration */
+  function syncScale() {
+    scaleInput.value = String(state.factor);
+    scaleVal.textContent = (state.factor * 100).toFixed(1) + '%';
+  }
+  function setCal(open) {
+    calOpen = open;
+    sheet.hidden = !open;
+    calBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      devNote.textContent = base().ok
+        ? 'بنەڕەت: Galaxy A24 (6.5 ئینچ، 396 ppi)'
+        : 'ئەم شاشەیە وەک Galaxy A24 نییە؛ ڕێکخستن بە کارت پێویستە.';
+    }
+    schedule();
+  }
+  calBtn.addEventListener('click', function () { setCal(!calOpen); });
+  document.getElementById('done').addEventListener('click', function () { save(); setCal(false); });
+  document.getElementById('resetCal').addEventListener('click', function () { state.factor = 1; syncScale(); save(); schedule(); });
+  scaleInput.addEventListener('input', function () {
+    state.factor = parseFloat(scaleInput.value) || 1;
+    scaleVal.textContent = (state.factor * 100).toFixed(1) + '%';
+    schedule();
+  });
+  scaleInput.addEventListener('change', save);
+  function nudge(d) {
+    state.factor = Math.min(1.15, Math.max(0.85, Math.round((state.factor + d) * 1000) / 1000));
+    syncScale(); save(); schedule();
+  }
+  document.getElementById('minus').addEventListener('click', function () { nudge(-0.002); });
+  document.getElementById('plus').addEventListener('click', function () { nudge(0.002); });
+  syncScale();
+
+  /* fullscreen: works in desktop browsers and some phone browsers; app views may refuse */
+  var fsBtn = document.getElementById('fsBtn');
+  var fsIcon = document.getElementById('fsIcon');
+  var toast = document.getElementById('toast');
+  var toastTimer = 0;
+  var FS_IN = 'M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3';
+  var FS_OUT = 'M3 8h3a2 2 0 0 0 2-2V3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 0-2 2v3';
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+  }
+  function noFs() { showToast('تەواو شاشە لەم شوێنە کار ناکات. لینکەکە لە Chrome بکەرەوە.'); }
+  function syncFs() {
+    var on = !!fsEl();
+    fsIcon.setAttribute('d', on ? FS_OUT : FS_IN);
+    fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fsBtn.setAttribute('aria-label', on ? 'دەرچوون لە تەواو شاشە' : 'تەواو شاشە');
+    schedule();
+  }
+  fsBtn.addEventListener('click', function () {
+    try {
+      var el = document.documentElement, p;
+      if (fsEl()) {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        p = ex && ex.call(document);
+      } else {
+        var rq = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (!rq) { noFs(); return; }
+        p = rq.call(el);
+      }
+      if (p && p.catch) p.catch(noFs);
+    } catch (e) { noFs(); }
+  });
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+
+  /* redraw triggers */
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(stage);
+  window.addEventListener('resize', schedule);
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', schedule);
+  } catch (e) {}
+  new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+
+  render();
+})();
+</script>
+
+</body></html>

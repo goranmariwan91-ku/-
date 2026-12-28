@@ -1,0 +1,6 @@
+{
+  "name": "مەتری A24",
+  "description": "Digital screen ruler tuned for the Samsung Galaxy A24 (6.5 in, 1080×2340, 396 ppi) with Kurdish Sorani RTL interface, cm/mm/inch units, portrait and landscape axes, bank-card calibration, and light/dark ruler themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
